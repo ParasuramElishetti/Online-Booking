@@ -1,0 +1,48 @@
+package com.example.online_seat_booking.controller;
+
+import com.example.online_seat_booking.entity.BusSeat;
+import com.example.online_seat_booking.service.BusSeatService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/bus")
+public class BusSeatController {
+
+    private final BusSeatService service;
+
+    public BusSeatController(BusSeatService service) {
+        this.service = service;
+    }
+
+    @PostMapping("/book")
+    public String bookSeat(@RequestParam int row, @RequestParam int col, @RequestParam String name) {
+        return service.bookSeat(row, col, name);
+    }
+
+    @PostMapping("/cancel")
+    public String cancelSeat(@RequestParam int row, @RequestParam int col) {
+        return service.cancelSeat(row, col);
+    }
+
+    @PostMapping("/reset")
+    public String resetAllSeats() {
+        return service.resetAllSeats();
+    }
+
+    @GetMapping("/check-seat")
+    public String checkSeat(@RequestParam int row, @RequestParam int col) {
+        return service.checkSeat(row, col);
+    }
+
+    @GetMapping("/check-person")
+    public String checkPerson(@RequestParam String name) {
+        return service.checkPerson(name);
+    }
+
+    @GetMapping("/seats")
+    public List<BusSeat> getAllSeats() {
+        return service.getAllSeats();
+    }
+}

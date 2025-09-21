@@ -1,0 +1,10 @@
+package com.example.online_seat_booking.repository;
+
+import com.example.online_seat_booking.entity.BusSeat;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+
+public interface BusSeatRepository extends JpaRepository<BusSeat, Long> {
+    Optional<BusSeat> findByRowAndCol(int row, int col);
+    boolean existsByBookedBy(String name);
+}
